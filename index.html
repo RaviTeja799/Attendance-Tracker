@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="greeting-card">
+                <div class="text">
+                    <h1>Hello, </h1>
+                    <p>Here's your attendance</p>
+                </div>
+                <div class="goal-container">
+                    <span id="goal-text">Goal: 75%</span>
+                    <button id="change-goal-btn">Change goal</button>
+                </div>
+            </div>
+            <div class="overall-progress-container">
+                <div id="overall-progress-circle" class="progress-circle">
+                    <span id="overall-percentage">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="subjects-container">
+                <div class="subjects-header">
+                    <h2>Subjects</h2>
+                    <button id="add-subject-btn" class="add-btn">+</button>
+                </div>
+                <div class="subjects-body">
+                    <div class="subject-list" id="subject-list">
+                    </div>
+                    <div class="subject-detail" id="subject-detail">
+                        <div class="detail-header">
+                            <h3 id="detail-name">Select a Subject</h3>
+                            <span id="detail-fraction">--/--</span>
+                        </div>
+                        <p id="detail-percentage">--%</p>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" id="detail-progress-fill"></div>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="mark-present-btn">Mark Present</button>
+                            <button id="mark-absent-btn">Mark Absent</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="add-subject-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Add New Subject</h3>
+            <input type="text" id="new-subject-name" placeholder="Subject Name">
+            <input type="number" min='0' id="new-subject-classes" placeholder="Total Classes">
+            <input type="number" min='0' id="new-subject-attended" placeholder="Classes Attended">
+            <div class="modal-buttons">
+                <button id="save-subject-btn">Save</button>
+                <button id="cancel-add-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="change-goal-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Change Attendance Goal</h3>
+            <p>Current goal: <span id="current-goal-display">75%</span></p>
+            <input type="number" id="new-goal-input" placeholder="Enter new goal %" min="0" max="100">
+            <div class="modal-buttons">
+                <button id="save-goal-btn">Save Goal</button>
+                <button id="cancel-goal-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
